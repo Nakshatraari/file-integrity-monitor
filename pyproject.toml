@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "file-integrity-monitor"
+version = "1.0.0"
+description = "SHA-256 file integrity monitor with HMAC-signed baselines, parallel hashing, incremental cache, and watch mode"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Nakshatra Aripineni" }]
+keywords = ["file-integrity", "sha256", "hmac", "security", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: System :: Monitoring",
+    "Environment :: Console",
+]
+# Standard library only — intentionally zero runtime dependencies.
+dependencies = []
+
+[project.scripts]
+fim = "fim:main"
+
+[tool.setuptools]
+py-modules = ["fim"]

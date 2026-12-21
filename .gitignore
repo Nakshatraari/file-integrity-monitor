@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Local integrity artifacts — never commit baselines, caches, or keys
+baseline.json
+baseline.json.cache.json
+*.cache.json
+*.key
+.fimignore

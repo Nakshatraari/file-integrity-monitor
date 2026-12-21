@@ -1,0 +1,17 @@
+# Copy to .fimignore inside the directory you monitor.
+# One glob per line; patterns match the relative path or the file name.
+# A trailing / matches directories only. Prefix with ! to un-ignore
+# (later patterns win over earlier ones).
+
+# Logs and temp files
+*.log
+*.tmp
+tmp/
+
+# Build output
+build/
+dist/
+node_modules/
+
+# ...but keep this one log under integrity monitoring
+!important.log
