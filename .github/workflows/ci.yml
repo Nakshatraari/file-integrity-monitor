@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Byte-compile check
+        run: python -m py_compile fim.py benchmarks/benchmark.py
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: CLI smoke test
+        shell: bash
+        run: |
+          mkdir -p demo/sub
+          echo "hello" > demo/a.txt
+          echo "world" > demo/sub/b.txt
+          python fim.py keygen demo.key
+          python fim.py baseline demo baseline.json --sign --key-file demo.key
+          python fim.py verify demo baseline.json --require-signature --key-file demo.key
+          echo "tampered" > demo/a.txt
+          if python fim.py verify demo baseline.json --require-signature --key-file demo.key; then
+            echo "ERROR: tampering was not detected" && exit 1
+          fi
+          echo "Smoke test passed: tampering detected with non-zero exit."
